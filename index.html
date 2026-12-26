@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMS Manuals &amp; Guides</title>
+<meta name="description" content="EMS manuals, protocols and quick reference sheets for ALS and BLS crews.">
+<meta name="theme-color" content="#0f2a47">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f2a47'/%3E%3Cpath d='M4 17h6l3-8 5 15 3-7h7' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f2a47;
+    --ink: #14202e;
+    --muted: #506072;
+    --line: #d3dbe3;
+    --page: #eef2f5;
+    --sheet: #ffffff;
+    --red: #b8232f;
+    --yellow: #f2c230;
+    --display: "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif;
+    --body: "Barlow", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font: 400 1.0625rem/1.5 var(--body);
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { width: min(60rem, 100% - 2.5rem); margin-inline: auto; }
+
+  header { background: var(--navy); color: #fff; }
+  header .wrap { padding-block: clamp(2.5rem, 7vw, 4.5rem) clamp(2rem, 5vw, 3.25rem); }
+  h1, h2, .title { font-family: var(--display); text-wrap: balance; }
+  h1 { margin: 0; font-weight: 700; font-size: clamp(2.5rem, 8vw, 4.25rem); line-height: 1; }
+  header p { margin: 1rem 0 0; max-width: 36rem; color: #cfdae6; font-size: 1.125rem; }
+
+  /* Rear-of-ambulance chevron striping */
+  .chevrons {
+    height: 18px;
+    background:
+      linear-gradient(135deg, var(--red) 25%, var(--yellow) 25% 50%, var(--red) 50% 75%, var(--yellow) 75%)
+      0 0 / 36px 36px;
+  }
+
+  main { padding-block: clamp(2rem, 6vw, 3.5rem); }
+  section + section { margin-top: clamp(2.25rem, 6vw, 3.5rem); }
+  h2 { margin: 0 0 1rem; font-weight: 700; font-size: 1.75rem; line-height: 1.15; color: var(--navy); }
+
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+  /* Each row is a coloured binder tab from a protocol book */
+  a.row {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr auto;
+    background: var(--sheet);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .tab {
+    display: flex;
+    align-items: center;
+    padding: .75rem 1rem;
+    background: var(--tab);
+    color: #fff;
+    font: 600 1.0625rem/1.2 var(--display);
+  }
+  .text { padding: 1rem 1.25rem; min-width: 0; }
+  .title { display: block; font-weight: 600; font-size: 1.3125rem; line-height: 1.2; }
+  .desc { display: block; margin-top: .25rem; color: var(--muted); font-size: 1rem; line-height: 1.4; }
+  .open {
+    align-self: center;
+    padding-right: 1.25rem;
+    color: var(--navy);
+    font-weight: 600;
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+  a.row:hover { border-color: var(--navy); box-shadow: 0 2px 10px rgb(15 42 71 / .12); }
+  a.row:hover .title, a.row:hover .open { text-decoration: underline; text-underline-offset: 3px; }
+  a.row:focus-visible { outline: 3px solid #1c6dd0; outline-offset: 2px; }
+
+  .meds    { --tab: #6a3a8c; }
+  .airway  { --tab: #1a6a9a; }
+  .assess  { --tab: #1f7050; }
+  .trauma  { --tab: #a8202c; }
+  .cardiac { --tab: #a33f12; }
+  .ops     { --tab: #3d4c5c; }
+  .ref     { --tab: #0f2a47; }
+
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9375rem; }
+  footer .wrap { padding-block: 1.5rem 2.5rem; }
+  footer p { margin: 0; max-width: 44rem; }
+  footer p + p { margin-top: .5rem; }
+
+  @media (max-width: 40rem) {
+    a.row { grid-template-columns: 1fr auto; }
+    .tab { grid-column: 1 / -1; padding: .375rem 1rem; font-size: 1rem; }
+    .text { padding: .875rem 1rem; }
+    .open { padding-right: 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { a.row { transition: none; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>EMS Manuals &amp; Guides</h1>
+    <p>Field manuals, procedures and quick reference sheets for EMS crews. Select a document to open it in Google Docs or Sheets.</p>
+  </div>
+  <div class="chevrons" aria-hidden="true"></div>
+</header>
+
+<main class="wrap">
+
+  <section aria-labelledby="manuals">
+    <h2 id="manuals">Manuals and guides</h2>
+    <ul>
+      <li><a class="row meds" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1_Hn-SGX2Pcbudt7v-M-I5efBDotZFORW-7jpKbeWk5s/edit">
+        <span class="tab">Medications</span>
+        <span class="text"><span class="title">ALS Paramedic Medication Formulary</span><span class="desc">Medications for ALS paramedics</span></span>
+        <span class="open">Open doc</span></a></li>
+
+      <li><a class="row airway" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1NslEMkgAYIeq81wBcil5k_5kbYErr1zAhWK5vjM7MeM/edit">
+        <span class="tab">Airway</span>
+        <span class="text"><span class="title">ALS Ambulance Equipment &amp; Airway Reference</span><span class="desc">Ambulance equipment and airway management</span></span>
+        <span class="open">Open doc</span></a></li>
+
+      <li><a class="row assess" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1-Ynh6gbs07hVx7uzBhq9OEu-s4StrO4-0lPkLCkNpOQ/edit">
+        <span class="tab">Assessment</span>
+        <span class="text"><span class="title">EMS Assessment, Vitals &amp; Radio Report SOP</span><span class="desc">Patient assessment, vital signs and radio reports</span></span>
+        <span class="open">Open doc</span></a></li>
+
+      <li><a class="row trauma" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1EO6z4vkWtqeTQL9uB4j5PEmUUwEHsp5oqU8a5DpvlVk/edit">
+        <span class="tab">Trauma</span>
+        <span class="text"><span class="title">EMS Trauma, Hemorrhage Control &amp; MCI Triage Manual</span><span class="desc">Trauma care, bleeding control and mass casualty triage</span></span>
+        <span class="open">Open doc</span></a></li>
+
+      <li><a class="row cardiac" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1uX5m8UBEdVKEijasvvr4P0sjVlF0cR9_JnhN416QY80/edit">
+        <span class="tab">Cardiology</span>
+        <span class="text"><span class="title">ALS Cardiology, 12-Lead ECG &amp; Resuscitation Manual</span><span class="desc">Cardiac care, ECG interpretation and resuscitation</span></span>
+        <span class="open">Open doc</span></a></li>
+
+      <li><a class="row ops" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1s2v8f_3svlbtYX39VdFcbh_8o_tV-PfKlfSNOnH6Kkg/edit">
+        <span class="tab">Operations</span>
+        <span class="text"><span class="title">EMS Operations, Ambulance Staging &amp; ePCR Documentation Manual</span><span class="desc">Scene operations, staging and patient care reports</span></span>
+        <span class="open">Open doc</span></a></li>
+
+      <li><a class="row ref" target="_blank" rel="noopener" href="https://docs.google.com/document/d/1-Lid-N-36v4wngSzIGZQO4FR8_JtGauYFpspnqY0QZw/edit">
+        <span class="tab">Reference</span>
+        <span class="text"><span class="title">EMS Abbreviations, Vitals &amp; Dosing Units Reference</span><span class="desc">Document version</span></span>
+        <span class="open">Open doc</span></a></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="sheets">
+    <h2 id="sheets">Quick reference sheets</h2>
+    <ul>
+      <li><a class="row meds" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1_I29dqXTgY82EndjhKnMA4HuiLHR1ZXYoXv1tuAtkgE/edit">
+        <span class="tab">Medications</span>
+        <span class="text"><span class="title">Paramedic Injury &amp; Medication Quick Reference</span><span class="desc">Injuries and medications in spreadsheet form</span></span>
+        <span class="open">Open sheet</span></a></li>
+
+      <li><a class="row ref" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1Jms4P60Fycz11nN5iNwAPPm2hxRFr0YytpAo6IgfDQc/edit">
+        <span class="tab">Reference</span>
+        <span class="text"><span class="title">EMS Abbreviations, Vitals &amp; Dosing Units Reference</span><span class="desc">Spreadsheet version</span></span>
+        <span class="open">Open sheet</span></a></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>For reference only. These documents do not replace medical direction, local protocols or certified training.</p>
+    <p>&copy; 2026 KepansiTechnologies</p>
+  </div>
+</footer>
+
+</body>
+</html>
